@@ -25,6 +25,7 @@ rootProject.name = "hello-digitalis"
 include(":hello-vulkan")
 include(":hello-jni")
 include(":hello-jniCallback")
+include(":hello-jnihook")
 include(":exceptions")
 include(":bitmap-plasma")
 include(":hello-gl2")
