@@ -19,9 +19,11 @@
 #include <dlfcn.h>
 #include <fcntl.h>
 #include <math.h>
+#include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/auxv.h>
 #include <sys/mman.h>
 #include <sys/resource.h>
 #include <sys/select.h>
@@ -364,6 +366,81 @@ void probe_libm_finite() {
                           "__powf_finite(2,10)");
 }
 
+void probe_auxv() {
+  // Minimum AT_HWCAP bits synthesized by guest_loader for arm64 guests:
+  // FP(0), ASIMD(1), AES(3), PMULL(4), SHA1(5), SHA2(6), CRC32(7),
+  // ATOMICS(8), CPUID(11).
+  constexpr unsigned long kExpectedHwcap =
+      (1UL << 0) | (1UL << 1) | (1UL << 3) | (1UL << 4) | (1UL << 5) |
+      (1UL << 6) | (1UL << 7) | (1UL << 8) | (1UL << 11);
+  unsigned long hwcap = getauxval(AT_HWCAP);
+  CHECK((hwcap & kExpectedHwcap) == kExpectedHwcap, "getauxval(AT_HWCAP)");
+
+  long sc_pagesz = sysconf(_SC_PAGESIZE);
+  unsigned long pagesz = getauxval(AT_PAGESZ);
+  CHECK(sc_pagesz > 0 && pagesz == static_cast<unsigned long>(sc_pagesz),
+        "getauxval(AT_PAGESZ)");
+
+  unsigned long random_addr = getauxval(AT_RANDOM);
+  CHECK(random_addr != 0, "getauxval(AT_RANDOM) != 0");
+  if (random_addr != 0) {
+    const auto* rbytes = reinterpret_cast<const uint8_t*>(random_addr);
+    bool any_nonzero = false;
+    for (int i = 0; i < 16; ++i) {
+      if (rbytes[i] != 0) any_nonzero = true;
+    }
+    CHECK(any_nonzero, "AT_RANDOM non-zero entropy");
+  }
+
+  unsigned long execfn_addr = getauxval(AT_EXECFN);
+  CHECK(execfn_addr != 0, "getauxval(AT_EXECFN) != 0");
+  if (execfn_addr != 0) {
+    const char* execfn = reinterpret_cast<const char*>(execfn_addr);
+    CHECK(execfn[0] != '\0', "AT_EXECFN non-empty");
+  }
+}
+
+void* pthread_attr_worker(void* arg) {
+  int id = static_cast<int>(reinterpret_cast<intptr_t>(arg));
+  pthread_attr_t attr{};
+  void* stack_addr = nullptr;
+  size_t stack_size = 0;
+  bool ok = (pthread_getattr_np(pthread_self(), &attr) == 0);
+  if (ok) {
+    ok = (pthread_attr_getstack(&attr, &stack_addr, &stack_size) == 0);
+  }
+  pthread_attr_destroy(&attr);
+
+  volatile uint64_t local_marker = 0xCAFE0000ULL + static_cast<uint64_t>(id);
+  uintptr_t lo = reinterpret_cast<uintptr_t>(stack_addr);
+  uintptr_t hi = lo + stack_size;
+  uintptr_t sp = reinterpret_cast<uintptr_t>(const_cast<uint64_t*>(&local_marker));
+  ok = ok && (stack_addr != nullptr) && (stack_size >= 64 * 1024) &&
+       (sp >= lo) && (sp < hi);
+  return reinterpret_cast<void*>(static_cast<intptr_t>((id + 1) * 100 + (ok ? 1 : 0)));
+}
+
+void probe_pthread() {
+  constexpr int kNumThreads = 8;
+  pthread_t threads[kNumThreads]{};
+  for (int i = 0; i < kNumThreads; ++i) {
+    int rc = pthread_create(&threads[i], nullptr, pthread_attr_worker,
+                            reinterpret_cast<void*>(static_cast<intptr_t>(i)));
+    CHECK(rc == 0, "pthread_create");
+    if (rc != 0) {
+      threads[i] = 0;
+    }
+  }
+  for (int i = 0; i < kNumThreads; ++i) {
+    if (threads[i] == 0) continue;
+    void* ret = nullptr;
+    int rc = pthread_join(threads[i], &ret);
+    CHECK(rc == 0, "pthread_join");
+    CHECK(reinterpret_cast<intptr_t>(ret) == (i + 1) * 100 + 1,
+          "pthread_getattr_np stack bounds");
+  }
+}
+
 }  // namespace
 
 extern "C" JNIEXPORT jstring JNICALL
@@ -383,6 +460,8 @@ Java_com_example_hellolibclibm_MainActivity_probeLibcLibm(JNIEnv* env,
   probe_lfs64(writable_dir_chars);
   probe_libm_basic();
   probe_libm_finite();
+  probe_auxv();
+  probe_pthread();
 
   if (writable_dir_chars) env->ReleaseStringUTFChars(writable_dir, writable_dir_chars);
 

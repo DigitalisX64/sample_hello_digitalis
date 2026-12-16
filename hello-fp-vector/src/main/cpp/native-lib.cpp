@@ -11,6 +11,8 @@
 #include <android/log.h>
 #include <jni.h>
 
+#include <climits>
+#include <cstdint>
 #include <cstdio>
 #include <string>
 
@@ -75,6 +77,7 @@ constexpr uint32_t kFpsrDZC = 1u << 1;  // div-by-zero
 constexpr uint32_t kFpsrOFC = 1u << 2;  // overflow
 constexpr uint32_t kFpsrUFC = 1u << 3;  // underflow
 constexpr uint32_t kFpsrIXC = 1u << 4;  // inexact
+constexpr uint32_t kFpsrQC = 1u << 27;  // cumulative saturation
 
 }  // namespace
 
@@ -370,6 +373,99 @@ Java_com_example_hellofpvector_MainActivity_probeFpVector(JNIEnv* env,
     char buf[96];
     snprintf(buf, sizeof(buf), "  FCVT FP16 roundtrip=%s rne=%s\n",
              exact_ok ? "OK" : "FAIL", rne_ok ? "OK" : "FAIL");
+    report += buf;
+  }
+
+  // FPSR.QC saturation probe: scalar indexed SQDMULL (.2S -> .D) bails in
+  // both JIT tiers and runs in the interpreter, which raises FPSR[27] (QC)
+  // when INT32_MIN * INT32_MIN saturates to INT64_MAX.
+  {
+    auto sqdmull_s = [](int32_t a, int32_t b) -> int64_t {
+      int32x4_t vb = vdupq_n_s32(b);
+      int64_t r = 0;
+      __asm__ __volatile__("sqdmull %d0, %s1, %2.s[0]"
+                           : "=w"(r)
+                           : "w"(a), "w"(vb));
+      return r;
+    };
+    clear_fpsr();
+    int64_t nonsat = sqdmull_s(3, 5);
+    bool clean_ok = (nonsat == 30) && ((read_fpsr() & kFpsrQC) == 0);
+
+    clear_fpsr();
+    int64_t sat = sqdmull_s(INT32_MIN, INT32_MIN);
+    bool qc_ok = (sat == INT64_MAX) && ((read_fpsr() & kFpsrQC) != 0);
+    clear_fpsr();
+
+    char buf[128];
+    snprintf(buf, sizeof(buf), "  FPSR  QC(sqdmull sat)=%s clean(nonsat)=%s\n",
+             qc_ok ? "OK" : "FAIL", clean_ok ? "OK" : "FAIL");
+    report += buf;
+  }
+
+  // Arm NaN rules probe: FDIV(0/0) and FSQRT(-1) must return positive default
+  // qNaN; FMAX/FMIN propagate NaNs; FMAXNM/FMINNM return the non-NaN operand.
+  {
+    auto bits_f32 = [](float f) -> uint32_t {
+      uint32_t u = 0;
+      __builtin_memcpy(&u, &f, sizeof(u));
+      return u;
+    };
+    auto bits_f64 = [](double d) -> uint64_t {
+      uint64_t u = 0;
+      __builtin_memcpy(&u, &d, sizeof(u));
+      return u;
+    };
+    auto f32_from_bits = [](uint32_t u) -> float {
+      float f = 0;
+      __builtin_memcpy(&f, &u, sizeof(f));
+      return f;
+    };
+    auto is_nan_f32 = [&](float f) -> bool {
+      uint32_t u = bits_f32(f);
+      return ((u & 0x7F800000u) == 0x7F800000u) && ((u & 0x007FFFFFu) != 0);
+    };
+
+    float zf = 0.0f, neg1f = -1.0f;
+    float div0f = 0.0f, sqrtneg1f = 0.0f;
+    __asm__ __volatile__("fdiv %s0, %s1, %s2" : "=w"(div0f) : "w"(zf), "w"(zf));
+    __asm__ __volatile__("fsqrt %s0, %s1" : "=w"(sqrtneg1f) : "w"(neg1f));
+
+    double zd = 0.0, neg1d = -1.0;
+    double div0d = 0.0, sqrtneg1d = 0.0;
+    __asm__ __volatile__("fdiv %d0, %d1, %d2" : "=w"(div0d) : "w"(zd), "w"(zd));
+    __asm__ __volatile__("fsqrt %d0, %d1" : "=w"(sqrtneg1d) : "w"(neg1d));
+
+    bool def_nan_ok = (bits_f32(div0f) == 0x7FC00000u) &&
+                      (bits_f32(sqrtneg1f) == 0x7FC00000u) &&
+                      (bits_f64(div0d) == 0x7FF8000000000000ULL) &&
+                      (bits_f64(sqrtneg1d) == 0x7FF8000000000000ULL);
+
+    float one = 1.0f;
+    float qnan = f32_from_bits(0x7FC00123u);
+    float fmax_a, fmax_b, fmin_a, fmin_b;
+    __asm__ __volatile__("fmax %s0, %s1, %s2" : "=w"(fmax_a) : "w"(one), "w"(qnan));
+    __asm__ __volatile__("fmax %s0, %s1, %s2" : "=w"(fmax_b) : "w"(qnan), "w"(one));
+    __asm__ __volatile__("fmin %s0, %s1, %s2" : "=w"(fmin_a) : "w"(one), "w"(qnan));
+    __asm__ __volatile__("fmin %s0, %s1, %s2" : "=w"(fmin_b) : "w"(qnan), "w"(one));
+    bool fmaxmin_ok = is_nan_f32(fmax_a) && is_nan_f32(fmax_b) &&
+                      is_nan_f32(fmin_a) && is_nan_f32(fmin_b);
+
+    float fmaxnm_a, fmaxnm_b, fminnm_a, fminnm_b;
+    __asm__ __volatile__("fmaxnm %s0, %s1, %s2" : "=w"(fmaxnm_a) : "w"(one), "w"(qnan));
+    __asm__ __volatile__("fmaxnm %s0, %s1, %s2" : "=w"(fmaxnm_b) : "w"(qnan), "w"(one));
+    __asm__ __volatile__("fminnm %s0, %s1, %s2" : "=w"(fminnm_a) : "w"(one), "w"(qnan));
+    __asm__ __volatile__("fminnm %s0, %s1, %s2" : "=w"(fminnm_b) : "w"(qnan), "w"(one));
+    bool nm_ok = (bits_f32(fmaxnm_a) == 0x3F800000u) &&
+                 (bits_f32(fmaxnm_b) == 0x3F800000u) &&
+                 (bits_f32(fminnm_a) == 0x3F800000u) &&
+                 (bits_f32(fminnm_b) == 0x3F800000u);
+
+    char buf[160];
+    snprintf(buf, sizeof(buf),
+             "  NaN   fdiv/fsqrt(+qNaN)=%s fmax/fmin(NaN)=%s fmaxnm/fminnm(num)=%s\n",
+             def_nan_ok ? "OK" : "FAIL", fmaxmin_ok ? "OK" : "FAIL",
+             nm_ok ? "OK" : "FAIL");
     report += buf;
   }
 

@@ -16,6 +16,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <string>
 
 #define LOG_TAG "helloneonmisc"
@@ -68,15 +69,43 @@ __attribute__((noinline)) bool CheckCvt() {
 }
 
 __attribute__((noinline)) bool CheckEstimates() {
-  alignas(16) const float v[4] = {0.5f, 2.0f, 7.0f, 123.0f};
+  alignas(16) const float v[4] = {2.0f, 1.0f, 4.0f, 3.0f};
   float32x4_t x = vld1q_f32(v);
-  float re[4], rs[4];
-  vst1q_f32(re, vrecpeq_f32(x));
-  vst1q_f32(rs, vrsqrteq_f32(x));
+  uint32_t re_bits[4], rs_bits[4];
+  float32x4_t re = vrecpeq_f32(x);
+  float32x4_t rs = vrsqrteq_f32(x);
+  std::memcpy(re_bits, &re, sizeof(re_bits));
+  std::memcpy(rs_bits, &rs, sizeof(rs_bits));
+
+  const uint32_t want_re[4] = {0x3EFF8000u, 0x3F7F8000u, 0x3E7F8000u, 0x3EAA8000u};
+  const uint32_t want_rs[4] = {0x3F348000u, 0x3F7F8000u, 0x3EFF8000u, 0x3F138000u};
   for (int i = 0; i < 4; i++) {
-    // Architected estimates: relative error < 2^-8 vs 1/x and 1/sqrt(x).
-    if (std::fabs(re[i] * v[i] - 1.0f) > 0.01f) return false;
-    if (std::fabs(rs[i] * rs[i] * v[i] - 1.0f) > 0.02f) return false;
+    if (re_bits[i] != want_re[i] || rs_bits[i] != want_rs[i]) return false;
+  }
+
+  // Edge cases: +0.0f -> +Inf for both; -1.0f -> FRECPE -0.99609375, FRSQRTE +default qNaN.
+  alignas(16) const float edge[4] = {0.0f, -1.0f, 2.0f, 4.0f};
+  float32x4_t ex = vld1q_f32(edge);
+  re = vrecpeq_f32(ex);
+  rs = vrsqrteq_f32(ex);
+  std::memcpy(re_bits, &re, sizeof(re_bits));
+  std::memcpy(rs_bits, &rs, sizeof(rs_bits));
+  if (re_bits[0] != 0x7F800000u || re_bits[1] != 0xBF7F8000u) return false;
+  if (rs_bits[0] != 0x7F800000u || rs_bits[1] != 0x7FC00000u) return false;
+
+  // FP64 vector estimates: 2.0 and +0.0 -> +Inf.
+  alignas(16) const double d[2] = {2.0, 0.0};
+  float64x2_t dx = vld1q_f64(d);
+  float64x2_t dre = vrecpeq_f64(dx);
+  float64x2_t drs = vrsqrteq_f64(dx);
+  uint64_t dre_bits[2], drs_bits[2];
+  std::memcpy(dre_bits, &dre, sizeof(dre_bits));
+  std::memcpy(drs_bits, &drs, sizeof(drs_bits));
+  if (dre_bits[0] != 0x3FDFF00000000000ULL || dre_bits[1] != 0x7FF0000000000000ULL) {
+    return false;
+  }
+  if (drs_bits[0] != 0x3FE6900000000000ULL || drs_bits[1] != 0x7FF0000000000000ULL) {
+    return false;
   }
   return true;
 }
