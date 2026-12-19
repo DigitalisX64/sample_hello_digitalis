@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellofbjni"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellofbjni"
         minSdk = 24
@@ -39,14 +39,14 @@ dependencies {
     // Mobile, Hermes, Yoga, etc. The "@aar" classifier pulls the Android
     // artifact, which ships jni/arm64-v8a/libfbjni.so (a bionic-linked native
     // that runs its own JNI_OnLoad under Berberis ARM64->x86_64 translation).
-    implementation("com.facebook.fbjni:fbjni:0.7.0@aar")
+    implementation("com.facebook.fbjni:fbjni:0.8.1@aar")
     // fbjni loads its native library through SoLoader's NativeLoader
     // abstraction (its class static initializers call
     // NativeLoader.loadLibrary("fbjni")). The lightweight "nativeloader"
     // artifact provides NativeLoader + the SystemDelegate that forwards to
     // System.loadLibrary; the probe installs that delegate before touching
     // fbjni so libfbjni.so actually loads.
-    implementation("com.facebook.soloader:nativeloader:0.10.5")
+    implementation("com.facebook.soloader:nativeloader:0.13.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

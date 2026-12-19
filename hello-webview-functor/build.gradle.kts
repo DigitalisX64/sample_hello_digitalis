@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellowebviewfunctor"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellowebviewfunctor"
         minSdk = 29

@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellozxing"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellozxing"
         minSdk = 24
@@ -28,7 +28,7 @@ dependencies {
     // libzxingcpp_android.so (arm64-v8a), which loads and runs under Berberis
     // ARM64->x86_64 translation. zxingcpp.BarcodeReader.read(Bitmap) calls into
     // the native decoder.
-    implementation("io.github.zxing-cpp:android:3.0.2")
+    implementation("io.github.zxing-cpp:android:3.2.2")
 
     // com.google.zxing:core — pure-Java QR *encoder*. Used only to synthesize the
     // test bitmap (the zxing-cpp 3.0.2 artifact ships a reader but no writer);

@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellocameracore"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellocameracore"
         minSdk = 24
@@ -30,7 +30,7 @@ dependencies {
     // The probe drives ImageProcessingUtil.copyBitmapToByteBuffer /
     // copyByteBufferToBitmap, the only public native entry points that need no live
     // camera (no ImageProxy / Surface) — see NOTES.md.
-    implementation("androidx.camera:camera-core:1.3.4")
+    implementation("androidx.camera:camera-core:1.7.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellofresco"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellofresco"
         minSdk = 24
@@ -30,13 +30,13 @@ dependencies {
     // decodes a bundled JPEG asset through Fresco's native image pipeline.
     // Defensively exclude the legacy com.android.support group in case any
     // transitive dependency drags it in (it would collide with androidx).
-    implementation("com.facebook.fresco:fresco:3.6.0") {
+    implementation("com.facebook.fresco:fresco:3.10.0") {
         exclude(group = "com.android.support")
     }
     // CloseableImage's supertype HasExtraData lives in fresco:middleware, which
     // the main fresco artifact pulls only at runtime — name it explicitly so it
     // is on the compile classpath.
-    implementation("com.facebook.fresco:middleware:3.6.0")
+    implementation("com.facebook.fresco:middleware:3.10.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellolibpag"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellolibpag"
         minSdk = 24
@@ -27,7 +27,7 @@ dependencies {
     // Tencent libpag — a native (C++) PAG animation renderer. The AAR ships
     // libpag.so (arm64-v8a), which loads and runs under Berberis
     // ARM64->x86_64 translation.
-    implementation("com.tencent.tav:libpag:4.5.70")
+    implementation("com.tencent.tav:libpag:4.5.102")
 
     androidTestImplementation(project(":status-test-lib"))
 }

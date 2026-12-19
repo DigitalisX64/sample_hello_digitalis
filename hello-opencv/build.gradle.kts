@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.helloopencv"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.helloopencv"
         minSdk = 24
@@ -26,7 +26,7 @@ dependencies {
 
     // OpenCV — its arm64-v8a libopencv_java4.so runs heavily NEON-optimized
     // image-processing kernels under Berberis ARM64->x86_64 translation.
-    implementation("org.opencv:opencv:4.12.0")
+    implementation("org.opencv:opencv:5.1.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

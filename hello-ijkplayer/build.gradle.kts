@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.helloijkplayer"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.helloijkplayer"
         // SurfaceTexture(singleBufferMode) detached constructor is API 26+.

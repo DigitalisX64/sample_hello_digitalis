@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace = "com.example.hellodigitalis.bench"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         minSdk = 24
     }

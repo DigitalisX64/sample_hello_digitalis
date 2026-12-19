@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellofftw"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellofftw"
         minSdk = 24
@@ -47,10 +47,10 @@ dependencies {
     // wiring is needed; only the pom.properties resource collisions (resolved
     // above) have to be handled. The .so files load and run under Berberis
     // ARM64->x86_64 translation, driving FFTW's complex-FP butterfly kernels.
-    implementation("org.bytedeco:javacpp:1.5.13")
-    implementation("org.bytedeco:javacpp:1.5.13:android-arm64")
-    implementation("org.bytedeco:fftw:3.3.10-1.5.13")
-    implementation("org.bytedeco:fftw:3.3.10-1.5.13:android-arm64")
+    implementation("org.bytedeco:javacpp:1.5.14")
+    implementation("org.bytedeco:javacpp:1.5.14:android-arm64")
+    implementation("org.bytedeco:fftw:3.3.11-1.5.14")
+    implementation("org.bytedeco:fftw:3.3.11-1.5.14:android-arm64")
 
     implementation(project(":bench-lib"))
 

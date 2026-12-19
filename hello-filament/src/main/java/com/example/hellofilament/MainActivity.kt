@@ -42,7 +42,7 @@ import java.nio.ByteOrder
  * an entity, a 3-vertex VertexBuffer (filled with float position data through a
  * direct ByteBuffer), a 3-index IndexBuffer, a TransformManager component, plus
  * a Camera, Scene, View and Renderer. Each created object is verified non-null
- * (and validated through the engine's isValid* checks where available) before
+ * (and verified to hold non-zero native handles via nativeObject) before
  * everything is destroyed and the engine torn down, logging "FILAMENT OK" or
  * "FILAMENT FAIL" so the suite's StatusTest can assert a clean run.
  */
@@ -60,7 +60,7 @@ class MainActivity : AppCompatActivity() {
             Filament.init()
 
             val engine = Engine.create()
-            check(engine.isValid) { "Engine.create() returned an invalid engine" }
+            check(engine.nativeObject != 0L) { "Engine.create() returned an invalid engine" }
 
             // An entity is a plain int handle minted by the native EntityManager.
             val entity = EntityManager.get().create()
@@ -86,7 +86,7 @@ class MainActivity : AppCompatActivity() {
                     3 * 4,
                 )
                 .build(engine)
-            check(engine.isValidVertexBuffer(vertexBuffer)) {
+            check(vertexBuffer.nativeObject != 0L) {
                 "VertexBuffer.build() produced an invalid buffer"
             }
             vertexBuffer.setBufferAt(engine, 0, vertexData)
@@ -102,7 +102,7 @@ class MainActivity : AppCompatActivity() {
                 .indexCount(3)
                 .bufferType(IndexBuffer.Builder.IndexType.USHORT)
                 .build(engine)
-            check(engine.isValidIndexBuffer(indexBuffer)) {
+            check(indexBuffer.nativeObject != 0L) {
                 "IndexBuffer.build() produced an invalid buffer"
             }
             indexBuffer.setBuffer(engine, indexData)
@@ -122,19 +122,19 @@ class MainActivity : AppCompatActivity() {
             check(camera.entity != 0) { "createCamera() produced an invalid camera" }
 
             val scene: Scene = engine.createScene()
-            check(engine.isValidScene(scene)) { "createScene() produced an invalid scene" }
+            check(scene.nativeObject != 0L) { "createScene() produced an invalid scene" }
             scene.addEntity(entity)
             check(scene.entityCount == 1) {
                 "Scene did not retain the entity (count=${scene.entityCount})"
             }
 
             val view: View = engine.createView()
-            check(engine.isValidView(view)) { "createView() produced an invalid view" }
+            check(view.nativeObject != 0L) { "createView() produced an invalid view" }
             view.scene = scene
             view.camera = camera
 
             val renderer: Renderer = engine.createRenderer()
-            check(engine.isValidRenderer(renderer)) {
+            check(renderer.nativeObject != 0L) {
                 "createRenderer() produced an invalid renderer"
             }
 

@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellocouchbase"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellocouchbase"
         minSdk = 24
@@ -32,7 +32,7 @@ dependencies {
     // translation. Every Database/Collection CRUD call crosses the JNI bridge
     // into LiteCore, so a successful save/read round-trip drives the native
     // storage engine end-to-end.
-    implementation("com.couchbase.lite:couchbase-lite-android:4.0.4")
+    implementation("com.couchbase.lite:couchbase-lite-android:4.1.3")
 
     androidTestImplementation(project(":status-test-lib"))
 }

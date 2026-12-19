@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellojavacpp"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellojavacpp"
         minSdk = 24
@@ -41,8 +41,8 @@ dependencies {
     // jniLibs/sourceSets wiring is needed; only the pom.properties resource
     // collision (resolved above) has to be handled. The .so loads and runs
     // under Berberis ARM64->x86_64 translation.
-    implementation("org.bytedeco:javacpp:1.5.13")
-    implementation("org.bytedeco:javacpp:1.5.13:android-arm64")
+    implementation("org.bytedeco:javacpp:1.5.14")
+    implementation("org.bytedeco:javacpp:1.5.14:android-arm64")
 
     androidTestImplementation(project(":status-test-lib"))
 }

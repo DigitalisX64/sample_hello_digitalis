@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellopytorch"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellopytorch"
         minSdk = 24
@@ -33,7 +33,7 @@ dependencies {
     // The Java org.pytorch.Tensor API (fromBlob / dataAsFloatArray / shape)
     // drives real at::Tensor allocation + copy through libtorch without
     // needing a TorchScript model asset.
-    implementation("org.pytorch:pytorch_android_lite:1.13.1")
+    implementation("org.pytorch:pytorch_android_lite:2.1.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

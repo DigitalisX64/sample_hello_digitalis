@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.helloyoga"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.helloyoga"
         minSdk = 24
@@ -38,7 +38,7 @@ dependencies {
     implementation("com.facebook.yoga:yoga:3.2.1")
     // Yoga loads libyoga.so via SoLoader; yoga declares it only as an
     // optional runtime dep, so pin it explicitly on the compile classpath.
-    implementation("com.facebook.soloader:soloader:0.10.5")
+    implementation("com.facebook.soloader:soloader:0.13.0")
 
     implementation(project(":bench-lib"))
     androidTestImplementation(project(":status-test-lib"))

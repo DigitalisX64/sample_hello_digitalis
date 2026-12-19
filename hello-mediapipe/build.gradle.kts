@@ -3,10 +3,11 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellomediapipe"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellomediapipe"
-        minSdk = 24
+        // tasks-vision 1.5.0 requires minSdk >= 28.
+        minSdk = 28
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
@@ -30,7 +31,7 @@ dependencies {
     // native that embeds TensorFlow Lite + the MediaPipe graph runtime and runs
     // under Berberis ARM64->x86_64 translation. The transitive tasks-core
     // dependency provides BaseOptions / MPImage / BitmapImageBuilder.
-    implementation("com.google.mediapipe:tasks-vision:0.10.29")
+    implementation("com.google.mediapipe:tasks-vision:1.5.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

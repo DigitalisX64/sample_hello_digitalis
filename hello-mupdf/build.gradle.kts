@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellomupdf"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellomupdf"
         minSdk = 24
@@ -32,7 +32,7 @@ dependencies {
     // NOTE: fitz is hosted on https://maven.ghostscript.com (NOT Maven Central),
     // so that repository must be present in settings.gradle.kts'
     // dependencyResolutionManagement.repositories for this dependency to resolve.
-    implementation("com.artifex.mupdf:fitz:1.24.10")
+    implementation("com.artifex.mupdf:fitz:1.28.5")
 
     androidTestImplementation(project(":status-test-lib"))
 }

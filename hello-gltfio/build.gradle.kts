@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellogltfio"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellogltfio"
         minSdk = 24
@@ -30,8 +30,8 @@ dependencies {
     // ARM64->x86_64 translation. gltfio-android depends on filament-android, but
     // both are listed explicitly so the Engine/EntityManager API and the
     // AssetLoader/ResourceLoader glTF parser are both on the compile classpath.
-    implementation("com.google.android.filament:filament-android:1.72.0")
-    implementation("com.google.android.filament:gltfio-android:1.72.0")
+    implementation("com.google.android.filament:filament-android:1.82.0")
+    implementation("com.google.android.filament:gltfio-android:1.82.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

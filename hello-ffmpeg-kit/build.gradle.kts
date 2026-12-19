@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.helloffmpegkit"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.helloffmpegkit"
         minSdk = 24
@@ -36,7 +36,7 @@ dependencies {
     // com.arthenica.ffmpegkit.* surface (FFmpegKit/FFprobeKit/ReturnCode). FFmpeg
     // n6.0; sine lavfi source and the PCM/WAV muxer are compiled in, which the
     // probe relies on.
-    implementation("com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.0.0")
+    implementation("com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1")
 
     androidTestImplementation(project(":status-test-lib"))
 }

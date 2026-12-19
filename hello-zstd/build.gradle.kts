@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellozstd"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellozstd"
         minSdk = 24
@@ -35,7 +35,7 @@ dependencies {
     // a bionic-linked Android native that loads and runs under Berberis
     // ARM64->x86_64 translation. The plain jar bundles only glibc/mac/win
     // natives (linux/aarch64 links libc.so.6), so the @aar is required.
-    implementation("com.github.luben:zstd-jni:1.5.7-10@aar")
+    implementation("com.github.luben:zstd-jni:1.6.0-2@aar")
 
     implementation(project(":bench-lib"))
     androidTestImplementation(project(":status-test-lib"))

@@ -1,7 +1,7 @@
 plugins { alias(libs.plugins.android.application) }
 android {
     namespace = "com.example.hellodigitalis.hellopacret"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellopacret"
         minSdk = 24; targetSdk = 35; versionCode = 1; versionName = "1.0"

@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellofirebasecrashlytics"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellofirebasecrashlytics"
         minSdk = 24
@@ -37,7 +37,7 @@ dependencies {
     // Android natives that load and install their signal handler under
     // Berberis ARM64->x86_64 translation. The BoM aligns the versions and
     // Google's Maven ("google()" in settings.gradle.kts) serves them.
-    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
     implementation("com.google.firebase:firebase-crashlytics")
     implementation("com.google.firebase:firebase-crashlytics-ndk")
     implementation("com.google.firebase:firebase-analytics")

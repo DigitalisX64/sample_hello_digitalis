@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellosecp256k1"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellosecp256k1"
         minSdk = 24
@@ -38,8 +38,8 @@ dependencies {
     // secp256k1-kmp artifact carries the Secp256k1 entrypoint class (the android
     // jni artifact only ships the native loader), so both are required. ECDSA
     // sign/verify and ECDH drive 256-bit field/scalar arithmetic (UMULH-heavy).
-    implementation("fr.acinq.secp256k1:secp256k1-kmp-jni-android:0.23.0")
-    implementation("fr.acinq.secp256k1:secp256k1-kmp:0.23.0")
+    implementation("fr.acinq.secp256k1:secp256k1-kmp-jni-android:0.26.0")
+    implementation("fr.acinq.secp256k1:secp256k1-kmp:0.26.0")
 
     implementation(project(":bench-lib"))
 

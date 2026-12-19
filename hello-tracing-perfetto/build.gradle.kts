@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellotracingperfetto"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellotracingperfetto"
         minSdk = 24
@@ -29,7 +29,7 @@ dependencies {
     // ships the native libtracing_perfetto.so (arm64-v8a) that PerfettoNative
     // loads and that this sample exercises under Berberis ARM64->x86_64
     // translation. androidx.tracing:tracing provides Trace.beginSection/endSection.
-    implementation("androidx.tracing:tracing:1.2.0")
+    implementation("androidx.tracing:tracing:2.0.5")
     implementation("androidx.tracing:tracing-perfetto:1.0.1")
     implementation("androidx.tracing:tracing-perfetto-binary:1.0.1")
 

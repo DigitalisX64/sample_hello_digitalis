@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.helloconscrypt"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.helloconscrypt"
         minSdk = 24
@@ -26,7 +26,7 @@ dependencies {
 
     // Conscrypt — Google's JCA security provider backed by native BoringSSL. The
     // arm64-v8a libconscrypt_jni.so runs SHA/AES-GCM under Berberis translation.
-    implementation("org.conscrypt:conscrypt-android:2.5.2")
+    implementation("org.conscrypt:conscrypt-android:2.10.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

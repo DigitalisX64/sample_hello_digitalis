@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellosentryndk"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellosentryndk"
         minSdk = 24
@@ -28,7 +28,7 @@ dependencies {
     // libsentry-android.so (bionic-linked). Initializing it loads the native crash
     // backend and installs a signal-handler-based stack unwinder (.eh_frame), a
     // distinct native subsystem to validate under Berberis ARM64->x86_64 translation.
-    implementation("io.sentry:sentry-android-ndk:7.14.0")
+    implementation("io.sentry:sentry-android-ndk:8.69.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

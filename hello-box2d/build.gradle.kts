@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellobox2d"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellobox2d"
         minSdk = 24
@@ -23,13 +23,13 @@ android {
     // auto-merge them into the APK. The extractGdxNatives task (defined after
     // this block) unpacks them into build/jniLibs/arm64-v8a/; wire that dir as
     // an extra jniLibs source set so AGP packages the .so into lib/arm64-v8a/.
-    sourceSets["main"].jniLibs.srcDir(layout.buildDirectory.dir("jniLibs").get().asFile)
+    sourceSets["main"].jniLibs.directories.add(layout.buildDirectory.dir("jniLibs").get().asFile.absolutePath)
 }
 
 // A separate configuration holds the natives-classifier jars so they reach the
 // extraction task WITHOUT landing on the compile/runtime classpath (their flat
 // .so payload must not leak into mergeJavaRes).
-val nativesArm64: Configuration by configurations.creating
+val nativesArm64: Configuration = configurations.create("nativesArm64")
 
 dependencies {
     implementation(libs.material)
@@ -61,7 +61,7 @@ dependencies {
 
 // Unpack every *.so from the flat natives jars into build/jniLibs/arm64-v8a/,
 // where the jniLibs.srcDir wired above hands them to AGP for APK packaging.
-val extractGdxNatives by tasks.registering(Copy::class) {
+val extractGdxNatives = tasks.register<Copy>("extractGdxNatives") {
     from(nativesArm64.elements.map { jars -> jars.map { zipTree(it) } }) {
         include("*.so")
     }

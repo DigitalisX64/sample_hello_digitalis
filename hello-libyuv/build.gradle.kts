@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellolibyuv"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellolibyuv"
         minSdk = 24
@@ -29,7 +29,7 @@ dependencies {
     // jni/arm64-v8a/libyuv_android.so, a bionic-linked Android native that loads
     // and runs under Berberis ARM64->x86_64 translation. The Kotlin wrapper's
     // convertTo() calls drive the native ARGB<->I420 conversion routines.
-    implementation("io.github.crow-misia.libyuv:libyuv-android:0.43.2")
+    implementation("io.github.crow-misia.libyuv:libyuv-android:0.44.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

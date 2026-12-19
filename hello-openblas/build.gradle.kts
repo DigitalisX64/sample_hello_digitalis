@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.helloopenblas"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.helloopenblas"
         minSdk = 24
@@ -41,8 +41,8 @@ dependencies {
     // "android-arm64" CLASSIFIER jar bundles the bionic-linked native at
     // lib/arm64-v8a/libjnijavacpp.so. AGP merges that lib/<abi>/ path straight
     // into the APK's jniLibs, so no extra jniLibs/sourceSets wiring is needed.
-    implementation("org.bytedeco:javacpp:1.5.13")
-    implementation("org.bytedeco:javacpp:1.5.13:android-arm64")
+    implementation("org.bytedeco:javacpp:1.5.14")
+    implementation("org.bytedeco:javacpp:1.5.14:android-arm64")
 
     // OpenBLAS — an optimized BLAS/LAPACK implementation. The plain jar provides
     // the org.bytedeco.openblas.global.openblas Java bindings (cblas_sgemm,
@@ -52,8 +52,8 @@ dependencies {
     // files load and run under Berberis ARM64->x86_64 translation; cblas_sgemm
     // drives OpenBLAS's single-precision floating-point matrix-multiply kernels
     // (heavy NEON/SIMD).
-    implementation("org.bytedeco:openblas:0.3.31-1.5.13")
-    implementation("org.bytedeco:openblas:0.3.31-1.5.13:android-arm64")
+    implementation("org.bytedeco:openblas:0.3.34-1.5.14")
+    implementation("org.bytedeco:openblas:0.3.34-1.5.14:android-arm64")
 
     implementation(project(":bench-lib"))
 

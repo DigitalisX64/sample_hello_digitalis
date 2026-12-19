@@ -13,7 +13,7 @@ plugins {
 }
 android {
     namespace = "com.google.android.renderscript"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         minSdk = 24
         ndk { abiFilters += "arm64-v8a" }
@@ -31,5 +31,5 @@ android {
     }
 }
 dependencies {
-    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.core:core-ktx:1.20.0")
 }

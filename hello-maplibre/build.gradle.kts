@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellomaplibre"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellomaplibre"
         minSdk = 24
@@ -31,7 +31,7 @@ dependencies {
     // DefaultFileSource peer) under Berberis ARM64->x86_64 translation. Full
     // map rendering needs a GL surface + network tiles, but native init and
     // the FileSource / OfflineManager JNI paths run headlessly.
-    implementation("org.maplibre.gl:android-sdk:13.3.0")
+    implementation("org.maplibre.gl:android-sdk:13.8.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

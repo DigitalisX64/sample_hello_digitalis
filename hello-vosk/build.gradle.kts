@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellovosk"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellovosk"
         minSdk = 24
@@ -34,8 +34,8 @@ dependencies {
     // classifier is what carries the Android arm64-v8a .so payloads (the
     // plain jars ship only desktop glibc/mac/win natives), and @aar suppresses
     // transitive resolution, so JNA is declared explicitly.
-    implementation("com.alphacephei:vosk-android:0.3.47@aar")
-    implementation("net.java.dev.jna:jna:5.13.0@aar")
+    implementation("com.alphacephei:vosk-android:0.3.75@aar")
+    implementation("net.java.dev.jna:jna:5.19.1@aar")
 
     androidTestImplementation(project(":status-test-lib"))
 }

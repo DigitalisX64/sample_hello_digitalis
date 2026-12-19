@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.helloj2v8"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.helloj2v8"
         minSdk = 24
@@ -37,7 +37,7 @@ dependencies {
     // without it Gradle fetches the GPG signature file instead of the AAR and
     // the V8 classes never reach the compile classpath. "@aar" pins the
     // resolved artifact to the real .aar.
-    implementation("com.eclipsesource.j2v8:j2v8:6.2.1@aar")
+    implementation("com.eclipsesource.j2v8:j2v8:6.3.4@aar")
 
     androidTestImplementation(project(":status-test-lib"))
 }

@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellowebrtc"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellowebrtc"
         minSdk = 24
@@ -31,7 +31,7 @@ dependencies {
     // native that loads and runs under Berberis ARM64->x86_64 translation. The
     // probe drives native PeerConnectionFactory init and headless DataChannel
     // SDP-offer generation (no camera/mic/network).
-    implementation("io.github.webrtc-sdk:android:125.6422.07")
+    implementation("io.github.webrtc-sdk:android:150.7871.10")
 
     androidTestImplementation(project(":status-test-lib"))
 }

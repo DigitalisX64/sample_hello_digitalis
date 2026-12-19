@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellolibsodium"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellolibsodium"
         minSdk = 24
@@ -34,8 +34,8 @@ dependencies {
     // "@aar" form is required because @aar deps skip POM transitives, so JNA
     // (and core-ktx, used by SodiumAndroid) are declared explicitly.
     implementation("com.goterl:lazysodium-android:5.2.0@aar")
-    implementation("net.java.dev.jna:jna:5.17.0@aar")
-    implementation("androidx.core:core-ktx:1.16.0")
+    implementation("net.java.dev.jna:jna:5.19.1@aar")
+    implementation("androidx.core:core-ktx:1.20.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

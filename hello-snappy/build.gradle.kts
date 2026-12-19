@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellosnappy"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellosnappy"
         // snappy-java 1.1.10.x dexes only at API 26+ (modern class-file level).
@@ -56,8 +56,8 @@ dependencies {
     // Snappy (Google's Snappy compression) via snappy-java's JNI bindings — a
     // native (C++) library. The jar provides the Java API; its arm64 native is
     // delivered via jniLibs (see the extract task above).
-    implementation("org.xerial.snappy:snappy-java:1.1.10.8")
-    snappyNative("org.xerial.snappy:snappy-java:1.1.10.8")
+    implementation("org.xerial.snappy:snappy-java:1.1.10.12")
+    snappyNative("org.xerial.snappy:snappy-java:1.1.10.12")
 
     implementation(project(":bench-lib"))
 

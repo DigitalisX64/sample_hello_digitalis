@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellosqlcipher"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellosqlcipher"
         minSdk = 24
@@ -27,8 +27,8 @@ dependencies {
     // SQLCipher — encrypted SQLite. The arm64-v8a libsqlcipher.so bundles SQLite
     // + the encryption codec (AES via its crypto provider), exercised under
     // Berberis ARM64->x86_64 translation.
-    implementation("net.zetetic:sqlcipher-android:4.16.0")
-    implementation("androidx.sqlite:sqlite:2.4.0")
+    implementation("net.zetetic:sqlcipher-android:4.22.0")
+    implementation("androidx.sqlite:sqlite:2.7.1")
 
     androidTestImplementation(project(":status-test-lib"))
 }
