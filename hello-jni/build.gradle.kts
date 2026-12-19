@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellojni"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellojni"
         minSdk = 24

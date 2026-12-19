@@ -3,7 +3,11 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellolibarchive"
-    compileSdk = 35
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellolibarchive"
         minSdk = 24
@@ -28,7 +32,7 @@ dependencies {
     // jni/arm64-v8a/libarchive-jni.so (libarchive statically linked). Reading an
     // archive exercises libarchive's format-detection state machines + entropy
     // decoders under Berberis ARM64->x86_64 translation.
-    implementation("me.zhanghai.android.libarchive:library:1.1.6")
+    implementation("me.zhanghai.android.libarchive:library:1.1.7")
 
     androidTestImplementation(project(":status-test-lib"))
 }

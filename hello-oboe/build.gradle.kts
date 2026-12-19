@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellooboe"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellooboe"
         minSdk = 24
@@ -32,6 +32,6 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
-    implementation("com.google.oboe:oboe:1.9.3")
+    implementation("com.google.oboe:oboe:1.11.2")
     androidTestImplementation(project(":status-test-lib"))
 }

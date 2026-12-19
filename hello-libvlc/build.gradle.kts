@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellolibvlc"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellolibvlc"
         minSdk = 24
@@ -28,7 +28,7 @@ dependencies {
     // the native (C/C++) libvlc + libvlcjni stack. The AAR ships arm64-v8a
     // .so files (libvlc, libvlcjni, plus the VLC plugin modules), which load
     // and run under Berberis ARM64->x86_64 translation.
-    implementation("org.videolan.android:libvlc-all:3.7.2")
+    implementation("org.videolan.android:libvlc-all:3.7.8")
 
     androidTestImplementation(project(":status-test-lib"))
 }

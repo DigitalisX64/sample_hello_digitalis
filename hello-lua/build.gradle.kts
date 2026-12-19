@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellolua"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellolua"
         minSdk = 24
@@ -35,9 +35,9 @@ dependencies {
     // "android" aar (lua54 classifier) ships ONLY the per-ABI liblua54.so
     // (its classes.jar is empty, packaging=pom), so it is pulled in @aar /
     // runtimeOnly alongside the two compile-time jars.
-    implementation("party.iroiro.luajava:luajava:4.1.0")
-    implementation("party.iroiro.luajava:lua54:4.1.0")
-    runtimeOnly("party.iroiro.luajava:android:4.1.0:lua54@aar")
+    implementation("party.iroiro.luajava:luajava:4.2.0")
+    implementation("party.iroiro.luajava:lua54:4.2.0")
+    runtimeOnly("party.iroiro.luajava:android:4.2.0:lua54@aar")
 
     androidTestImplementation(project(":status-test-lib"))
 }

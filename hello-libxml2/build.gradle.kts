@@ -18,7 +18,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellolibxml2"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellolibxml2"
         minSdk = 24

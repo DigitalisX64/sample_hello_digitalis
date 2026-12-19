@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellopdfium"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellopdfium"
         minSdk = 24
@@ -37,7 +37,7 @@ dependencies {
     // AGP 9 dropped Jetifier (which used to rewrite that to AndroidX), so the
     // module ships a thin shim subclass (see src/main/java/android/support/...)
     // backed by androidx.collection.ArrayMap.
-    implementation("androidx.collection:collection:1.4.5")
+    implementation("androidx.collection:collection:1.7.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

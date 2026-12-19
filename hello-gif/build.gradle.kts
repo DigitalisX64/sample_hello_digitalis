@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellogif"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellogif"
         minSdk = 24
@@ -26,7 +26,7 @@ dependencies {
 
     // android-gif-drawable — its arm64-v8a libpl_droidsonroids_gif.so decodes
     // GIFs natively, exercised here under Berberis ARM64->x86_64 translation.
-    implementation("pl.droidsonroids.gif:android-gif-drawable:1.2.31")
+    implementation("pl.droidsonroids.gif:android-gif-drawable:1.2.33")
 
     androidTestImplementation(project(":status-test-lib"))
 }

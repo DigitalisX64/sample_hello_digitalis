@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellojna"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellojna"
         minSdk = 24
@@ -30,7 +30,7 @@ dependencies {
     // bionic-linked Android dispatcher that loads and runs under Berberis
     // ARM64->x86_64 translation. The plain jar ships only desktop natives
     // (glibc/mac/win), so the @aar is required to get the arm64-v8a native.
-    implementation("net.java.dev.jna:jna:5.16.0@aar")
+    implementation("net.java.dev.jna:jna:5.19.1@aar")
 
     androidTestImplementation(project(":status-test-lib"))
 }

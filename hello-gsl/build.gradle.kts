@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellogsl"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellogsl"
         minSdk = 24
@@ -40,8 +40,8 @@ dependencies {
     // Bytedeco binding builds on. The plain jar provides the Java API (Loader,
     // Pointer); the "android-arm64" CLASSIFIER jar bundles the bionic-linked
     // lib/arm64-v8a/libjnijavacpp.so.
-    implementation("org.bytedeco:javacpp:1.5.13")
-    implementation("org.bytedeco:javacpp:1.5.13:android-arm64")
+    implementation("org.bytedeco:javacpp:1.5.14")
+    implementation("org.bytedeco:javacpp:1.5.14:android-arm64")
 
     // GNU Scientific Library (GSL 2.8) Bytedeco binding. The plain jar provides
     // the org.bytedeco.gsl.global.gsl Java API (the double-precision special
@@ -51,15 +51,15 @@ dependencies {
     // into the APK's jniLibs, so no extra wiring is needed. The .so loads and
     // runs under Berberis ARM64->x86_64 translation, exercising GSL's
     // transcendental / special-function math.
-    implementation("org.bytedeco:gsl:2.8-1.5.13")
-    implementation("org.bytedeco:gsl:2.8-1.5.13:android-arm64")
+    implementation("org.bytedeco:gsl:2.8-1.5.14")
+    implementation("org.bytedeco:gsl:2.8-1.5.14:android-arm64")
 
     // libgsl.so / libjnigsl.so are linked against OpenBLAS (NEEDED libopenblas.so)
     // for their BLAS routines; the gsl classifier jar does not bundle it and
     // classifier jars are not transitive, so add the openblas android-arm64
     // native explicitly to deliver libopenblas.so into the APK's jniLibs.
-    implementation("org.bytedeco:openblas:0.3.31-1.5.13")
-    implementation("org.bytedeco:openblas:0.3.31-1.5.13:android-arm64")
+    implementation("org.bytedeco:openblas:0.3.34-1.5.14")
+    implementation("org.bytedeco:openblas:0.3.34-1.5.14:android-arm64")
 
     androidTestImplementation(project(":status-test-lib"))
 }

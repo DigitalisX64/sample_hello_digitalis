@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellolynx"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellolynx"
         minSdk = 24
@@ -27,10 +27,10 @@ dependencies {
     // so the arm64-v8a native libraries are unambiguous. The bundle in
     // src/main/assets is built by the frontend/ ReactLynx project (types 3.7),
     // which the 3.8.x engine reads.
-    implementation("org.lynxsdk.lynx:lynx:3.8.1")
-    implementation("org.lynxsdk.lynx:lynx-jssdk:3.8.1")
-    implementation("org.lynxsdk.lynx:lynx-trace:3.8.1")
-    implementation("org.lynxsdk.lynx:primjs:3.8.0")
+    implementation("org.lynxsdk.lynx:lynx:4.3.0")
+    implementation("org.lynxsdk.lynx:lynx-jssdk:4.3.0")
+    implementation("org.lynxsdk.lynx:lynx-trace:4.3.0")
+    implementation("org.lynxsdk.lynx:primjs:4.3.0")
 
     androidTestImplementation(project(":screenshot-test-lib"))
 }

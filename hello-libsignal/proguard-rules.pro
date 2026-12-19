@@ -15,3 +15,7 @@
 # runtime classpath; nothing references them at runtime, so silence R8.
 -dontwarn javax.lang.model.**
 -dontwarn com.google.errorprone.**
+
+# FingerprintManager was removed from API 37 stubs; androidx.core's
+# FingerprintManagerCompat guards its use by API level.
+-dontwarn android.hardware.fingerprint.FingerprintManager**

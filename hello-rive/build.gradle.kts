@@ -3,8 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellorive"
-    // Rive 11.6.1 pulls androidx.core:1.17.0, which requires compileSdk 36.
-    compileSdk = 36
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellorive"
         minSdk = 24
@@ -33,7 +32,7 @@ dependencies {
     // artboard/animation model, exercising the native binary-format parser and
     // document builder. Rive's transitive AndroidX startup/coroutines deps come
     // from the AAR's POM.
-    implementation("app.rive:rive-android:11.6.1")
+    implementation("app.rive:rive-android:11.17.2")
 
     androidTestImplementation(project(":status-test-lib"))
 }

@@ -4,7 +4,7 @@ plugins {
 android {
     namespace = "com.example.hellodigitalis.helloappsearch"
     // appsearch 1.1.0 requires compiling against API 36 or later.
-    compileSdk = 36
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.helloappsearch"
         minSdk = 24

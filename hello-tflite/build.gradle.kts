@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellotflite"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellotflite"
         minSdk = 24
@@ -33,7 +33,7 @@ dependencies {
     // under Berberis ARM64->x86_64 translation, with the XNNPACK delegate
     // exercising NEON SIMD kernels. 2.16.1 is the newest release that ships a
     // real Android AAR with native libraries (2.17.0 is a jar-only artifact).
-    implementation("org.tensorflow:tensorflow-lite:2.16.1")
+    implementation("org.tensorflow:tensorflow-lite:2.17.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

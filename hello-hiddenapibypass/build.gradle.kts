@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellohiddenapibypass"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellohiddenapibypass"
         // Hidden-API restrictions only exist on Android P (API 28) and above,
@@ -34,7 +34,7 @@ dependencies {
     // translation. Version 4.3 exposes addHiddenApiExemptions / invoke /
     // getDeclaredMethod. Declared directly (not via the version catalog) so
     // this module stays self-contained.
-    implementation("org.lsposed.hiddenapibypass:hiddenapibypass:4.3")
+    implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.2")
 
     androidTestImplementation(project(":status-test-lib"))
 }

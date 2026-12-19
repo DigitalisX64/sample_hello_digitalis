@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellomediandksource"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellomediandksource"
         // AMediaDataSource_* / AMediaExtractor_setDataSourceCustom are API 28.

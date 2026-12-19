@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellofilament"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellofilament"
         minSdk = 24
@@ -29,7 +29,7 @@ dependencies {
     // that loads and runs under Berberis ARM64->x86_64 translation. This sample
     // drives Filament's native engine init and GPU-resource descriptor
     // allocation headlessly (no EGL/Vulkan SwapChain, so no display surface).
-    implementation("com.google.android.filament:filament-android:1.72.0")
+    implementation("com.google.android.filament:filament-android:1.82.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

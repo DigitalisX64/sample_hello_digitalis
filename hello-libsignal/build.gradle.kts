@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellolibsignal"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellolibsignal"
         minSdk = 24
@@ -45,7 +45,7 @@ dependencies {
     // translation. The Java/Kotlin API arrives transitively via libsignal-client.
     implementation("org.signal:libsignal-android:0.86.5")
 
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 
     androidTestImplementation(project(":status-test-lib"))
 }

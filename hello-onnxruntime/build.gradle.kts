@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.helloonnxruntime"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.helloonnxruntime"
         minSdk = 24
@@ -30,7 +30,7 @@ dependencies {
     // both bionic-linked Android natives that load and run under Berberis
     // ARM64->x86_64 translation. The first OrtEnvironment call System.loadLibrary's
     // them; tensor allocation then exercises the engine's native memory path.
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.22.0")
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

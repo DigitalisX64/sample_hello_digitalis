@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.helloleptonica"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.helloleptonica"
         minSdk = 24
@@ -39,8 +39,8 @@ dependencies {
     // Bytedeco binding builds on. The plain jar provides the Java API (Loader,
     // IntPointer, Pointer); the "android-arm64" CLASSIFIER jar bundles the
     // bionic-linked native at lib/arm64-v8a/libjnijavacpp.so.
-    implementation("org.bytedeco:javacpp:1.5.13")
-    implementation("org.bytedeco:javacpp:1.5.13:android-arm64")
+    implementation("org.bytedeco:javacpp:1.5.14")
+    implementation("org.bytedeco:javacpp:1.5.14:android-arm64")
 
     // Leptonica — the C image-processing library (Tesseract's substrate) wrapped
     // by Bytedeco. The plain jar provides the Java bindings (PIX, the leptonica
@@ -49,8 +49,8 @@ dependencies {
     // AGP merges those lib/<abi>/ paths straight into the APK's jniLibs, so no
     // extra jniLibs/sourceSets wiring is needed. The .so loads and runs under
     // Berberis ARM64->x86_64 translation.
-    implementation("org.bytedeco:leptonica:1.87.0-1.5.13")
-    implementation("org.bytedeco:leptonica:1.87.0-1.5.13:android-arm64")
+    implementation("org.bytedeco:leptonica:1.87.0-1.5.14")
+    implementation("org.bytedeco:leptonica:1.87.0-1.5.14:android-arm64")
 
     androidTestImplementation(project(":status-test-lib"))
 }

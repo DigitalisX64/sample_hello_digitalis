@@ -9,7 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.hellodigitalis.hellopytorch.R
 import org.pytorch.IValue
 import org.pytorch.LiteModuleLoader
-import org.pytorch.PyTorchAndroid
+import org.pytorch.LitePyTorchAndroid
 import org.pytorch.Tensor
 import kotlin.math.abs
 
@@ -21,7 +21,7 @@ import kotlin.math.abs
  * that load and run under translation.
  *
  * Three layers:
- *  1. A real native call into libtorch: touching PyTorchAndroid runs its static
+ *  1. A real native call into libtorch: touching LitePyTorchAndroid runs its static
  *     initializer (dlopen of the arm64 .so), and setNumThreads(1) invokes the
  *     native at::set_num_threads / caffe2 threadpool.
  *  2. A deterministic round-trip through the org.pytorch.Tensor API (float + long
@@ -56,7 +56,7 @@ class MainActivity : AppCompatActivity() {
     private fun runPytorchProbe(): String {
         return try {
             // (1) Real native call into libtorch.
-            PyTorchAndroid.setNumThreads(1)
+            LitePyTorchAndroid.setNumThreads(1)
 
             // (2) Float tensor round-trip: [1,2,3,4,5,6] shaped 2x3.
             val floatShape = longArrayOf(2, 3)

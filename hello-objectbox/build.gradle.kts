@@ -19,7 +19,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath("io.objectbox:objectbox-gradle-plugin:5.4.1")
+        classpath("io.objectbox:objectbox-gradle-plugin:5.4.2")
     }
 }
 
@@ -33,7 +33,7 @@ apply(plugin = "io.objectbox")
 
 android {
     namespace = "com.example.hellodigitalis.helloobjectbox"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.helloobjectbox"
         minSdk = 24
@@ -59,7 +59,7 @@ dependencies {
     // libobjectbox-jni.so (arm64-v8a), the native store that loads and runs
     // under Berberis ARM64->x86_64 translation. The io.objectbox plugin adds
     // the matching native runtime and the MyObjectBox-generating processor.
-    implementation("io.objectbox:objectbox-android:5.4.1")
+    implementation("io.objectbox:objectbox-android:5.4.2")
 
     androidTestImplementation(project(":status-test-lib"))
 }

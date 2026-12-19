@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.helloshadowhook"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.helloshadowhook"
         minSdk = 24
@@ -50,7 +50,7 @@ dependencies {
     // native code rewrites ARM64 instructions at runtime to install
     // trampolines, so it runs — and patches — real translated code under
     // Berberis ARM64->x86_64 translation.
-    implementation("com.bytedance.android:shadowhook:2.0.0")
+    implementation("com.bytedance.android:shadowhook:2.0.1")
 
     androidTestImplementation(project(":status-test-lib"))
 }

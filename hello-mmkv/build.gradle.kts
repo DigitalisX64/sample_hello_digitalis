@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellommkv"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellommkv"
         minSdk = 24
@@ -26,7 +26,7 @@ dependencies {
 
     // Tencent MMKV — a native (C++) key-value store. The AAR ships libmmkv.so
     // (arm64-v8a), which loads and runs under Berberis ARM64->x86_64 translation.
-    implementation("com.tencent:mmkv:2.4.0")
+    implementation("com.tencent:mmkv:2.5.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }

@@ -3,7 +3,7 @@ plugins {
 }
 android {
     namespace = "com.example.hellodigitalis.hellotesseract"
-    compileSdk = 35
+    compileSdk = 37
     defaultConfig {
         applicationId = "com.example.hellodigitalis.hellotesseract"
         minSdk = 24
@@ -31,7 +31,7 @@ dependencies {
     // Published only via JitPack (the upstream repo has no Maven Central release);
     // the JitPack repo is already declared in settings.gradle.kts. The
     // "tesseract4android" variant is single-threaded; "-openmp" adds OpenMP.
-    implementation("com.github.adaptech-cz.Tesseract4Android:tesseract4android:4.7.0")
+    implementation("com.github.adaptech-cz.Tesseract4Android:tesseract4android:4.8.0")
 
     androidTestImplementation(project(":status-test-lib"))
 }
